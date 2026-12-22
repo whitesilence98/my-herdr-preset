@@ -1,0 +1,158 @@
+{
+  "id": "root",
+  "title": "Clean White Studio",
+  "type": "row",
+  "titlebar": "none",
+  "theme": "paper",
+  "font": "JetBrains Mono",
+  "font_size": 14,
+  "ui_font": "JetBrains Mono",
+  "terminal_opacity": 1,
+  "terminal_padding": [6, 12],
+  "colors": {
+    "background": "#ffffff",
+    "canvas": "#f4f5f7",
+    "chrome": "#f7f8fa",
+    "surface": "#ffffff",
+    "popover": "#ffffff",
+    "raised": "#eef0f4",
+    "hover": "#e5e7eb",
+    "selected": "#e2e8f0",
+    "border": "#d1d5db",
+    "input": "#9ca3af",
+    "foreground": "#18181b",
+    "muted": "#52525b",
+    "dim": "#71717a",
+    "accent": "#2563eb",
+    "accent_foreground": "#ffffff",
+    "working": "#d97706",
+    "blocked": "#dc2626",
+    "done": "#16a34a",
+    "idle": "#71717a"
+  },
+  "background": "chrome",
+  "divider": {
+    "width": 1,
+    "color": "border",
+    "hover": "accent",
+    "active": "accent"
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "size": { "px": 248 },
+      "min": 44,
+      "max": 420,
+      "background": "chrome",
+      "divider": {
+        "width": 1,
+        "color": "border",
+        "hover": "accent",
+        "active": "accent"
+      },
+      "children": [
+        {
+          "id": "spaces",
+          "type": "block",
+          "size": { "weight": 1 },
+          "min": 96,
+          "content": { "mod": "spaces" }
+        },
+        {
+          "id": "agents",
+          "type": "block",
+          "size": { "weight": 1 },
+          "min": 96,
+          "content": { "mod": "agents" }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "resizable": false,
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "size": { "px": 34 },
+          "window_drag": true,
+          "content": {
+            "mod": "cockpit-kit",
+            "props": { "part": "tabs" }
+          }
+        },
+        {
+          "id": "workspace",
+          "type": "row",
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          },
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "background": "border",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "gap": 1,
+                  "background": "background",
+                  "border": { "width": 1, "color": "border" },
+                  "focus": { "width": 1, "color": "accent" },
+                  "focus_lone": false,
+                  "lone": true,
+                  "veil": 0.08,
+                  "header": {
+                    "content": { "mod": "pane" },
+                    "height": 28,
+                    "position": "top",
+                    "reveal": "always"
+                  }
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "hidden": true,
+              "size": { "px": 360 },
+              "min": 260,
+              "max": 820,
+              "background": "surface",
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files",
+                        "props": { "bare": true }
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes",
+                        "props": { "bare": true }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
