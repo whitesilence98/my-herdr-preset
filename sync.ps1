@@ -68,9 +68,8 @@ if (Test-Path $PetsSrc) {
     Sync-Item -Source $PetsSrc -Destination $PetsDest -IsDirectory
 }
 
-# 4. Keybindings, programs, & local agent rules
+# 4. Keybindings & local agent rules
 Sync-Item -Source (Join-Path $RepoRoot "keys.json") -Destination (Join-Path $HerdrHome "keys.json")
-Sync-Item -Source (Join-Path $RepoRoot "programs.json") -Destination (Join-Path $HerdrHome "programs.json")
 Sync-Item -Source (Join-Path $RepoRoot "AGENTS.local.md") -Destination (Join-Path $HerdrHome "AGENTS.local.md")
 
 Write-Host "Sync complete -> $HerdrHome"
