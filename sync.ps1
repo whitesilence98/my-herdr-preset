@@ -51,8 +51,9 @@ if (Test-Path $CockpitSrc) {
     Sync-Item -Source $CockpitSrc -Destination (Join-Path $ModsDest "cockpit-kit") -IsDirectory
 }
 
-# 3. Keybindings & local agent rules
+# 3. Keybindings, programs, & local agent rules
 Sync-Item -Source (Join-Path $RepoRoot "keys.json") -Destination (Join-Path $HerdrHome "keys.json")
+Sync-Item -Source (Join-Path $RepoRoot "programs.json") -Destination (Join-Path $HerdrHome "programs.json")
 Sync-Item -Source (Join-Path $RepoRoot "AGENTS.local.md") -Destination (Join-Path $HerdrHome "AGENTS.local.md")
 
 Write-Host "Sync complete -> $HerdrHome"

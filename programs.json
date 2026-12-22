@@ -1,0 +1,11 @@
+{
+  "programs": {
+    "agy": {
+      "name": "Antigravity (agy)",
+      "tile": "#2563eb",
+      "color": "#ffffff",
+      "match": ["agy", "antigravity"],
+      "run": ["agy"]
+    }
+  }
+}
