@@ -9,10 +9,13 @@ $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $HerdrHome = Join-Path $env:USERPROFILE ".config\herdr-app"
 $LayoutsDest = Join-Path $HerdrHome "layouts"
 $ModsDest = Join-Path $HerdrHome "mods"
+$ThemesDest = Join-Path $HerdrHome "themes"
+$PetsDest = Join-Path $HerdrHome "pets"
 
-$ShippedLayouts = @("main.json", "terminals.json", "win98.json")
+$ShippedLayouts = @("main.json", "terminals.json", "win98.json", "win98.svg")
+$ShippedThemes = @("atom-one-dark.json", "win98.json")
 
-New-Item -ItemType Directory -Force -Path $LayoutsDest, $ModsDest | Out-Null
+New-Item -ItemType Directory -Force -Path $LayoutsDest, $ModsDest, $ThemesDest | Out-Null
 
 function Sync-Item {
     param(
@@ -37,21 +40,35 @@ function Sync-Item {
     }
 }
 
-# 1. Custom layouts (never touch shipped defaults)
-Get-ChildItem -Path (Join-Path $RepoRoot "layouts") -Filter "*.json" -File | ForEach-Object {
+# 1. Custom layouts & layout previews (never touch shipped defaults)
+Get-ChildItem -Path (Join-Path $RepoRoot "layouts") -File | ForEach-Object {
     if ($ShippedLayouts -contains $_.Name) {
         throw "Refusing to overwrite shipped layout: $($_.Name)"
     }
     Sync-Item -Source $_.FullName -Destination (Join-Path $LayoutsDest $_.Name)
 }
 
-# 2. Custom mods (only cockpit-kit)
-$CockpitSrc = Join-Path $RepoRoot "mods\cockpit-kit"
-if (Test-Path $CockpitSrc) {
-    Sync-Item -Source $CockpitSrc -Destination (Join-Path $ModsDest "cockpit-kit") -IsDirectory
+# 2. Custom mods
+Get-ChildItem -Path (Join-Path $RepoRoot "mods") -Directory | ForEach-Object {
+    Sync-Item -Source $_.FullName -Destination (Join-Path $ModsDest $_.Name) -IsDirectory
 }
 
-# 3. Keybindings, programs, & local agent rules
+# 3. Custom themes & pets (if present)
+$ThemesSrc = Join-Path $RepoRoot "themes"
+if (Test-Path $ThemesSrc) {
+    Get-ChildItem -Path $ThemesSrc -Filter "*.json" -File | ForEach-Object {
+        if ($ShippedThemes -contains $_.Name) {
+            throw "Refusing to overwrite shipped theme: $($_.Name)"
+        }
+        Sync-Item -Source $_.FullName -Destination (Join-Path $ThemesDest $_.Name)
+    }
+}
+$PetsSrc = Join-Path $RepoRoot "pets"
+if (Test-Path $PetsSrc) {
+    Sync-Item -Source $PetsSrc -Destination $PetsDest -IsDirectory
+}
+
+# 4. Keybindings, programs, & local agent rules
 Sync-Item -Source (Join-Path $RepoRoot "keys.json") -Destination (Join-Path $HerdrHome "keys.json")
 Sync-Item -Source (Join-Path $RepoRoot "programs.json") -Destination (Join-Path $HerdrHome "programs.json")
 Sync-Item -Source (Join-Path $RepoRoot "AGENTS.local.md") -Destination (Join-Path $HerdrHome "AGENTS.local.md")
